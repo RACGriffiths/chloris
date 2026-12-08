@@ -5,7 +5,7 @@
 # next release ships it.
 
 # Build stage: install everything, build the app, then drop the development dependencies.
-FROM node:26-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS build
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -58,7 +58,7 @@ EOF
 # Run stage: the built server, production dependencies and migrations, running as a normal user.
 # Its /app folder is also each release's archive for installing without Docker (D61), which is why
 # it holds the licence and the example configuration.
-FROM node:26-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 ENV NODE_ENV=production \
     DATA_DIR=/data \
     BODY_SIZE_LIMIT=25M
